@@ -1,16 +1,17 @@
 import { tscli } from '@nerdintheloop/tscli'
-import { write } from 'bun'
-import packageJSON from '../package.json'
+import { file, write } from 'bun'
+import { resolve } from 'node:path'
 import tscliJSON from '../source/tscli.yaml'
 
 export const build = async () => {
   const projectDirectoryPath = new URL('..', import.meta.url).pathname
+  const packageJSON = Object.assign(await file(resolve(projectDirectoryPath, './package.json')).json())
   const { version } = packageJSON
 
   await tscli.$`
     log -wtl build Building tscli-vscode version ${version}...
     cd ${projectDirectoryPath}
-    rmdir build dist
+    rm -rf build dist
     mkdir build
     cp CHANGELOG.md LICENSE.txt README.md source/icon.png build
   `
@@ -28,7 +29,7 @@ export const build = async () => {
     cd build
   `
 
-  const { exitCode } = await tscli.$`vsce package --no-dependencies`.capture()
+  const { exitCode } = await tscli.$`vsce package --no-dependencies`.capture({ errors: false })
 
   if (exitCode) return exitCode
 
@@ -37,7 +38,7 @@ export const build = async () => {
     cd ..
     mkdir dist
     cp build/tscli-vscode-${version}.vsix dist
-    rmdir build
+    rm -rf build
     log -sTl build Build completed
   `
 }

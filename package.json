@@ -1,6 +1,6 @@
 {
   "name": "tscli-vscode",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Syntax highlighting for tscli",
   "author": "Actual Person <human@nerdintheloop.com> (https://nerdintheloop.com)",
   "license": "MIT",
@@ -40,10 +40,10 @@
     "vscode": "^1.0.0"
   },
   "devDependencies": {
-    "@nerdintheloop/tscli": "^0.0.3",
-    "@types/bun": "^1.4.3",
-    "@types/node": "^26.6.5",
-    "@vscode/vsce": "^4.0.0",
-    "ovsx": "^1.2.0"
+    "@nerdintheloop/tscli": "^0.0.10",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0"
   }
 }

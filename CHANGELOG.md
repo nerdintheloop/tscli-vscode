@@ -16,3 +16,18 @@
 ### Removed
 
 - CLI variables
+
+## [0.0.3] - 2026-30-12
+
+### Added:
+
+- Shell alias lines starting with ampersands
+
+### Removed:
+
+- Asterisks after command names for shell aliasing
+
+### Updated:
+
+- Tasks CLI modified for tscli v0.0.10
+- Dependencies

@@ -3,16 +3,6 @@ import { EOL } from 'node:os'
 import { default as process } from 'node:process'
 import { format } from 'node:util'
 
-export type LogTaskFunctionArguments = {
-  error?: boolean
-  label: string
-  message: string
-  startTimer?: boolean
-  stopTimer?: boolean
-  success?: boolean
-  wait?: boolean
-}
-
 export const AnsiCode = {
   Bold: 1,
   BrightBlue: 94,
